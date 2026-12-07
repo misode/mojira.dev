@@ -46,7 +46,7 @@
         },
         {
           "type": 10,
-          "content": "{{if .Issue.IsResolved}}Resolved{{if .Issue.Resolution}} as **{{.Issue.Resolution}}**{{end}} <t:{{.Issue.ResolvedDate.Unix}}:R> • {{else if .Issue.ConfirmationStatus}}**{{.Issue.ConfirmationStatus}}** • {{else}}{{.Issue.Status}} • {{end}}{{if .Issue.AssigneeName}}Assigned to [**{{.Issue.AssigneeName}}**](https://mojira.dev/user/{{urlPathEscape .Issue.AssigneeName}}) • {{end}}Created by [**{{.Issue.ReporterName}}**](https://mojira.dev/user/{{urlPathEscape .Issue.ReporterName}}) <t:{{.Issue.CreatedDate.Unix}}:R>"
+          "content": "{{if .Issue.IsResolved}}Resolved{{if .Issue.Resolution}} as **{{.Issue.Resolution}}**{{end}}{{if .Issue.ResolvedDate}} <t:{{.Issue.ResolvedDate.Unix}}:R>{{end}} • {{else if .Issue.ConfirmationStatus}}**{{.Issue.ConfirmationStatus}}** • {{else}}{{.Issue.Status}} • {{end}}{{if .Issue.AssigneeName}}Assigned to [**{{.Issue.AssigneeName}}**](https://mojira.dev/user/{{urlPathEscape .Issue.AssigneeName}}) • {{end}}Created by [**{{.Issue.ReporterName}}**](https://mojira.dev/user/{{urlPathEscape .Issue.ReporterName}}) <t:{{.Issue.CreatedDate.Unix}}:R>"
         }
       ]
     }
