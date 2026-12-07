@@ -133,9 +133,9 @@ func main() {
 	} else {
 		listener, err = net.Listen("tcp", "localhost:8080")
 		if err != nil {
-			log.Fatalf("failed to listen on localhost:8080: %v", err)
+			log.Fatalf("failed to listen on http://localhost:8080: %v", err)
 		}
-		log.Println("Serving on self-bound localhost:8080")
+		log.Println("Serving on self-bound http://localhost:8080")
 	}
 
 	srv := &http.Server{Handler: r}

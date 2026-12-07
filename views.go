@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"encoding/xml"
 	"errors"
@@ -50,15 +51,21 @@ func render(w http.ResponseWriter, name string, data any) {
 		"urlPathEscape": url.PathEscape,
 	}).ParseFiles("templates/base.html", "templates/common.html", fmt.Sprintf("templates/%s", name))
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		log.Printf("[ERROR] Failed to parse template %s: %s", name, err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+
+	var body bytes.Buffer
+	if err := tmpl.Execute(&body, data); err != nil {
+		log.Printf("[ERROR] Failed to execute template %s: %s", name, err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 		return
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	err = tmpl.Execute(w, data)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
+	if _, err := w.Write(body.Bytes()); err != nil {
+		log.Printf("[ERROR] Failed to write rendered template %s: %s", name, err)
 	}
 }
 
