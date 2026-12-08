@@ -286,11 +286,64 @@ footer a:hover {
   transition: width 0.2s;
 }
 
-.filters input:not(:placeholder-shown),
-.filters input:focus-within {
+.filters input[type="text"]:not(:placeholder-shown),
+.filters input[type="text"]:focus-within {
   width: 240px;
 }
 
+.date-range-button svg {
+  width: 12px;
+  height: 12px;
+  transform: rotate(90deg);
+}
+
+.date-range-panel {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 280px;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--gray-300);
+  border-radius: 0.25rem;
+  background-color: var(--gray-50);
+  color: var(--gray-950);
+  color-scheme: light;
+}
+
+@supports (position-area: bottom span-right) {
+  .date-range-panel {
+    inset: auto;
+    margin: 0.25rem;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+  }
+}
+
+[data-theme="dark"] .date-range-panel {
+  color-scheme: dark;
+}
+
+.date-range-panel:popover-open {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.date-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filters input[type="date"] {
+  width: 140px;
+}
+
+.date-range-button,
 .filters select {
   height: 2rem;
   display: flex;
@@ -306,6 +359,7 @@ footer a:hover {
   cursor: pointer;
 }
 
+.date-range-button.active,
 .filters select:has([value=""]:not(:checked)) {
   font-weight: bold;
   background-color: var(--link-bg);

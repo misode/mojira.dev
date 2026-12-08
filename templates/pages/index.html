@@ -94,6 +94,16 @@
     <option value="Java" {{if eq .Query.realms_platform "Java"}}selected{{end}}>Java</option>
   </select>
   {{end}}
+  {{range .DateFilters}}
+  <div class="date-range">
+    <input type="hidden" name="{{.Field}}_date" value="1">
+    <button type="button" class="date-range-button{{if or .From .To}} active{{end}}" popovertarget="{{.Field}}-date-panel">{{.Label}} date... {{icon "chevron-right"}}</button>
+    <div id="{{.Field}}-date-panel" class="date-range-panel" popover aria-label="{{.Label}} date range">
+      <label class="date-filter">From <input name="{{.Field}}_from" aria-label="{{.Label}} from" type="date" value="{{.From}}" hx-get="/" hx-include=".filters [name]" hx-swap="none"></label>
+      <label class="date-filter">To <input name="{{.Field}}_to" aria-label="{{.Label}} to" type="date" value="{{.To}}" hx-get="/" hx-include=".filters [name]" hx-swap="none"></label>
+    </div>
+  </div>
+  {{end}}
   {{if .HasMoreFilters}}
   <select id="more-select" name="more" hx-get="/" hx-trigger="change" hx-include="#filters [name]" hx-swap="none">
     <option value="{{.More}}" selected>More...</option>
@@ -104,6 +114,9 @@
     {{if and (ne .More "area") (not .Query.area)}}<option value="area">Area</option>{{end}}
     {{if and (ne .More "platform") (not .Query.platform)}}<option value="platform">Platform</option>{{end}}
     {{if and (ne .More "realms_platform") (not .Query.realms_platform)}}<option value="realms_platform">Realms Platform</option>{{end}}
+    {{if not .Query.created_date}}<option value="created_date">Created date</option>{{end}}
+    {{if not .Query.updated_date}}<option value="updated_date">Updated date</option>{{end}}
+    {{if not .Query.resolved_date}}<option value="resolved_date">Resolved date</option>{{end}}
   </select>
   {{end}}
   <div class="filter-group">
