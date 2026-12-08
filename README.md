@@ -15,6 +15,9 @@ The Go server uses the public, servicedesk, and legacy APIs to mirror issues. Th
 
 <div align="center"><img width="600" src="https://raw.githubusercontent.com/misode/mojira.dev/main/images/mc-4.png" alt="Issue detail page"></div>
 
+## API
+API documentation is available at [mojira.dev/api/docs](https://mojira.dev/api/docs).
+
 ## Development
 1. Download and install [PostgreSQL](https://www.postgresql.org/download/)
 2. Create a database with name `mojira`

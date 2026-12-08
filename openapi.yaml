@@ -5,10 +5,15 @@ info:
 servers:
   - url: https://mojira.dev/api
 
+tags:
+  - name: Issues
+
 paths:
   /v1/issues:
     get:
       summary: List issues
+      tags:
+        - Issues
       parameters:
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/Limit'
@@ -42,6 +47,8 @@ paths:
   /v1/issues/{key}:
     get:
       summary: Get a single issue by key
+      tags:
+        - Issues
       parameters:
         - name: key
           in: path

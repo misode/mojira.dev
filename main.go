@@ -108,9 +108,12 @@ func main() {
 		r.Get("/{project}-{index}", issueHandler(service))
 		r.Get("/user/{name}", userHandler(service))
 
-		r.Post("/api/search", apiSearchHandler(service))
-		r.Get("/api/issues/{key}/refresh", apiRefreshHandler(service))
-		r.Get("/api/user/{name}/comments", apiUserCommentsHandler(service))
+		r.Post("/htmx/search", htmxSearchHandler(service))
+		r.Get("/htmx/issues/{key}/refresh", htmxRefreshHandler(service))
+		r.Get("/htmx/user/{name}/comments", htmxUserCommentsHandler(service))
+
+		r.Get("/api/docs", apiDocsHandler)
+		r.Get("/api/openapi.yaml", apiOpenApiHandler)
 
 		r.Group(func(r chi.Router) {
 			r.Use(cors.Handler(cors.Options{}))

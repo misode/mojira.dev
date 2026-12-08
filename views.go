@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	_ "embed"
 	"encoding/json"
 	"encoding/xml"
 	"errors"
@@ -21,6 +22,9 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
+
+//go:embed openapi.yaml
+var openAPISpec []byte
 
 var issuePageSize = 50
 var maxUserComments = 20
@@ -433,7 +437,7 @@ func userHandler(service *IssueService) http.HandlerFunc {
 	}
 }
 
-func apiUserCommentsHandler(service *IssueService) http.HandlerFunc {
+func htmxUserCommentsHandler(service *IssueService) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		userName := r.PathValue("name")
 		offset, err := strconv.Atoi(r.URL.Query().Get("offset"))
@@ -475,7 +479,7 @@ func queueOverviewHandler(service *IssueService) http.HandlerFunc {
 	}
 }
 
-func apiSearchHandler(service *IssueService) http.HandlerFunc {
+func htmxSearchHandler(service *IssueService) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		r.ParseForm()
 		search := r.Form.Get("search")
@@ -500,7 +504,7 @@ func apiSearchHandler(service *IssueService) http.HandlerFunc {
 	}
 }
 
-func apiRefreshHandler(service *IssueService) http.HandlerFunc {
+func htmxRefreshHandler(service *IssueService) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		key := r.PathValue("key")
 		issue, err := service.RefreshIssue(r.Context(), key)
@@ -524,6 +528,17 @@ func apiRefreshHandler(service *IssueService) http.HandlerFunc {
 			"Issue":     issue,
 			"IsRefresh": true,
 		})
+	}
+}
+
+func apiDocsHandler(w http.ResponseWriter, r *http.Request) {
+	render(w, "pages/api_docs", map[string]string{"ActiveProject": ""})
+}
+
+func apiOpenApiHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/yaml; charset=utf-8")
+	if _, err := w.Write(openAPISpec); err != nil {
+		log.Printf("[ERROR] Failed to write OpenAPI specification: %s", err)
 	}
 }
 

@@ -32,7 +32,7 @@
       {{end}}
     </nav>
     <div class="search">
-      <input type="text" name="search" placeholder="Search" autocomplete="off" hx-post="/api/search" hx-trigger="input delay:0.2s" hx-target="#search-results">
+      <input type="text" name="search" placeholder="Search" autocomplete="off" hx-post="/htmx/search" hx-trigger="input delay:0.2s" hx-target="#search-results">
       <div id="search-results" class="search-results"></div>
     </div>
     <div class="theme-toggle">
@@ -47,6 +47,12 @@
 
   <footer>
     <p>Not an official Minecraft website. Not approved by or associated with Mojang or Microsoft.</p>
+    <p>
+      <a href="/api/docs">
+        {{ icon "book" }}
+        API Docs
+      </a>
+    </p>
     <p>
       <a href="https://github.com/misode/mojira.dev" target="_blank">
         {{ icon "mark-github" }}
