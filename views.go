@@ -28,7 +28,7 @@ var openAPISpec []byte
 
 var issuePageSize = 50
 var maxUserComments = 20
-var moreFilters = []string{"status", "priority", "category", "area", "component", "platform", "realms_platform"}
+var moreFilters = []string{"status", "priority", "category", "area", "component", "platform", "realms_platform", "created_date", "updated_date", "resolved_date"}
 
 func render(w http.ResponseWriter, name string, data any) {
 	if !strings.HasSuffix(name, ".html") {
@@ -113,6 +113,21 @@ func indexHandler(service *IssueService) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		query := r.URL.Query()
 		filter := ParseIssueFilter(query)
+		dateFilters := []map[string]string{}
+		for _, field := range []string{"created", "updated", "resolved"} {
+			name := field + "_date"
+			from, to := query.Get(field+"_from"), query.Get(field+"_to")
+			if from == "" && to == "" && query.Get(name) != "1" && query.Get("more") != name {
+				continue
+			}
+			query.Set(name, "1")
+			dateFilters = append(dateFilters, map[string]string{
+				"Field": field,
+				"Label": strings.ToUpper(field[:1]) + field[1:],
+				"From":  from,
+				"To":    to,
+			})
+		}
 		more := query.Get("more")
 		if !slices.Contains(moreFilters, more) {
 			more = ""
@@ -183,6 +198,7 @@ func indexHandler(service *IssueService) http.HandlerFunc {
 		}
 		render(w, "pages/index", map[string]any{
 			"Issues":           issues,
+			"DateFilters":      dateFilters,
 			"Count":            count,
 			"Query":            queryMap,
 			"Page":             page,
