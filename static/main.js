@@ -381,13 +381,18 @@ registerHtmxExtension('attachment-viewer', () => {
 })
 
 // Highlights date filters with a selected date
-document.addEventListener('change', event => {
-  const group = event.target.closest('.date-range')
-  if (group) {
-    const active = [...group.querySelectorAll('input[type="date"]')].some(input => input.value)
-    group.querySelector('button').classList.toggle('active', active)
+registerHtmxExtension('date-filter-highlight', () => ({
+  init() {
+    document.addEventListener('change', (event) => {
+      const group = event.target.closest?.('.date-range')
+      if (!group) {
+        return
+      }
+      const active = [...group.querySelectorAll('input[type="date"]')].some(input => input.value)
+      group.querySelector('summary').classList.toggle('active', active)
+    })
   }
-})
+}))
 
 // Make table columns resizable
 registerHtmxExtension('table-resize', () => {
