@@ -77,7 +77,7 @@ func (i *Issue) Project() string {
 	return strings.Split(i.Key, "-")[0]
 }
 
-var ProjectIds = []string{"MC", "MCPE", "MCD2", "MCL", "REALMS", "WEB", "BDS"}
+var ProjectIds = []string{"MC", "MCPE", "MCD2", "MCL", "REALMS", "WEB", "BDS", "MDM"}
 
 var ProjectNames = map[string]string{
 	"MC":     "Minecraft: Java Edition",
@@ -87,6 +87,7 @@ var ProjectNames = map[string]string{
 	"WEB":    "Mojang Web Experiences & Services",
 	"MCL":    "Minecraft Launcher",
 	"BDS":    "Bedrock Dedicated Server",
+	"MDM":    "Minecraft Dungeons Mobile",
 }
 
 var ProjectPortalIds = map[string]int{
@@ -97,6 +98,7 @@ var ProjectPortalIds = map[string]int{
 	"REALMS": 9,
 	"WEB":    10,
 	"BDS":    4,
+	"MDM":    3084,
 }
 
 func (i *Issue) PortalId() int {
