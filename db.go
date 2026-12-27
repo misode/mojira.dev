@@ -169,6 +169,12 @@ type IssueFilter struct {
 	platform        string
 	area            string
 	realmsPlatform  string
+	createdFrom     string
+	createdTo       string
+	updatedFrom     string
+	updatedTo       string
+	resolvedFrom    string
+	resolvedTo      string
 	sort            string
 	sortDir         string
 }
@@ -192,6 +198,12 @@ func ParseIssueFilter(query url.Values) *IssueFilter {
 		platform:        query.Get("platform"),
 		area:            query.Get("area"),
 		realmsPlatform:  query.Get("realms_platform"),
+		createdFrom:     query.Get("created_from"),
+		createdTo:       query.Get("created_to"),
+		updatedFrom:     query.Get("updated_from"),
+		updatedTo:       query.Get("updated_to"),
+		resolvedFrom:    query.Get("resolved_from"),
+		resolvedTo:      query.Get("resolved_to"),
 		sort:            query.Get("sort"),
 		sortDir:         query.Get("sort_dir"),
 	}
@@ -277,6 +289,25 @@ func (c *DBClient) FilterIssues(filter *IssueFilter, offset int, limit int) ([]m
 	if filter.search != "" {
 		b = b.Where("to_tsvector('english', text) @@ websearch_to_tsquery('english', ?)", filter.search)
 	}
+	if filter.createdFrom != "" {
+		b = b.Where("created_date >= (?::date::timestamp AT TIME ZONE 'UTC')", filter.createdFrom)
+	}
+	if filter.createdTo != "" {
+		b = b.Where("created_date < ((?::date + 1)::timestamp AT TIME ZONE 'UTC')", filter.createdTo)
+	}
+	if filter.updatedFrom != "" {
+		b = b.Where("updated_date >= (?::date::timestamp AT TIME ZONE 'UTC')", filter.updatedFrom)
+	}
+	if filter.updatedTo != "" {
+		b = b.Where("updated_date < ((?::date + 1)::timestamp AT TIME ZONE 'UTC')", filter.updatedTo)
+	}
+	if filter.resolvedFrom != "" {
+		b = b.Where("resolved_date >= (?::date::timestamp AT TIME ZONE 'UTC')", filter.resolvedFrom)
+	}
+	if filter.resolvedTo != "" {
+		b = b.Where("resolved_date < ((?::date + 1)::timestamp AT TIME ZONE 'UTC')", filter.resolvedTo)
+	}
+
 	switch strings.ToLower(filter.sort) {
 	case "updated":
 		b = b.Where("updated_date IS NOT NULL")
@@ -331,7 +362,7 @@ func (c *DBClient) FilterIssues(filter *IssueFilter, offset int, limit int) ([]m
 	}
 
 	var count int
-	if filter.search == "" && filter.summary == "" && strings.ToLower(filter.confirmation) != "any" && strings.ToLower(filter.resolution) != "any" && filter.priority == "" && filter.reporter == "" && filter.assignee == "" && filter.affectedVersion == "" && filter.fixVersion == "" && filter.category == "" && filter.label == "" && filter.component == "" && filter.platform == "" && filter.area == "" && filter.realmsPlatform == "" && strings.ToLower(filter.sort) != "updated" && strings.ToLower(filter.sort) != "resolved" {
+	if filter.search == "" && filter.summary == "" && strings.ToLower(filter.confirmation) != "any" && strings.ToLower(filter.resolution) != "any" && filter.priority == "" && filter.reporter == "" && filter.assignee == "" && filter.affectedVersion == "" && filter.fixVersion == "" && filter.category == "" && filter.label == "" && filter.component == "" && filter.platform == "" && filter.area == "" && filter.realmsPlatform == "" && filter.createdFrom == "" && filter.createdTo == "" && filter.updatedFrom == "" && filter.updatedTo == "" && filter.resolvedFrom == "" && filter.resolvedTo == "" && strings.ToLower(filter.sort) != "updated" && strings.ToLower(filter.sort) != "resolved" {
 		countRow := c.db.QueryRow(`SELECT COALESCE(SUM(count), 0) FROM issue_count WHERE ($1 = '' OR project = $1) AND ($2 = '' OR status = $2) AND ($3 = '' OR confirmation_status = $3) AND ($4 = '' OR resolution = $4 OR (resolution = '' AND $4 = 'Unresolved'))`, filter.project, filter.status, filter.confirmation, filter.resolution)
 		err = countRow.Scan(&count)
 		if err != nil {

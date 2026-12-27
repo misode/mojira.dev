@@ -380,6 +380,38 @@ registerHtmxExtension('attachment-viewer', () => {
   }
 })
 
+// Highlights date filters and closes their dropdowns
+registerHtmxExtension('date-filter-highlight', () => ({
+  init() {
+    document.addEventListener('change', (event) => {
+      const group = event.target.closest?.('.date-range')
+      if (!group) {
+        return
+      }
+      const active = [...group.querySelectorAll('input[type="date"]')].some(input => input.value)
+      group.querySelector('summary').classList.toggle('active', active)
+    })
+
+    document.addEventListener('click', (event) => {
+      document.querySelectorAll('.date-range[open]').forEach((group) => {
+        if (!group.contains(event.target)) {
+          group.open = false
+        }
+      })
+    })
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') {
+        return
+      }
+      document.querySelectorAll('.date-range[open]').forEach((group) => {
+        group.open = false
+        group.querySelector('summary').focus()
+      })
+    })
+  }
+}))
+
 // Make table columns resizable
 registerHtmxExtension('table-resize', () => {
   /**

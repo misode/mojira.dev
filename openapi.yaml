@@ -34,6 +34,12 @@ paths:
         - $ref: '#/components/parameters/Area'
         - $ref: '#/components/parameters/Sort'
         - $ref: '#/components/parameters/SortDir'
+        - $ref: '#/components/parameters/CreatedFrom'
+        - $ref: '#/components/parameters/CreatedTo'
+        - $ref: '#/components/parameters/UpdatedFrom'
+        - $ref: '#/components/parameters/UpdatedTo'
+        - $ref: '#/components/parameters/ResolvedFrom'
+        - $ref: '#/components/parameters/ResolvedTo'
       responses:
         '200':
           description: A page of issues and the total count of matching issues.
@@ -75,6 +81,42 @@ paths:
 
 components:
   parameters:
+    CreatedFrom:
+      name: created_from
+      in: query
+      schema:
+        type: string
+        format: date
+    CreatedTo:
+      name: created_to
+      in: query
+      schema:
+        type: string
+        format: date
+    UpdatedFrom:
+      name: updated_from
+      in: query
+      schema:
+        type: string
+        format: date
+    UpdatedTo:
+      name: updated_to
+      in: query
+      schema:
+        type: string
+        format: date
+    ResolvedFrom:
+      name: resolved_from
+      in: query
+      schema:
+        type: string
+        format: date
+    ResolvedTo:
+      name: resolved_to
+      in: query
+      schema:
+        type: string
+        format: date
     Page:
       name: page
       in: query
