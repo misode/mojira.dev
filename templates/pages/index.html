@@ -13,24 +13,24 @@
   </select>
   <select name="confirmation" hx-get="/" hx-include=".filters [name]" hx-swap="none">
     <option value="">Confirmation...</option>
-    <option {{if eq .Query.confirmation "Unconfirmed"}}selected{{end}}>Unconfirmed</option>
-    <option {{if eq .Query.confirmation "Plausible"}}selected{{end}}>Plausible</option>
-    <option {{if eq .Query.confirmation "Community Consensus"}}selected{{end}}>Community Consensus</option>
-    <option {{if eq .Query.confirmation "Confirmed"}}selected{{end}}>Confirmed</option>
+    <option value="Unconfirmed" {{if eq .Query.confirmation "Unconfirmed"}}selected{{end}}>Unconfirmed</option>
+    <option value="Plausible" {{if eq .Query.confirmation "Plausible"}}selected{{end}}>Plausible</option>
+    <option value="Community Consensus" {{if eq .Query.confirmation "Community Consensus"}}selected{{end}}>Community Consensus</option>
+    <option value="Confirmed" {{if eq .Query.confirmation "Confirmed"}}selected{{end}}>Confirmed</option>
     <option value="Any" {{if eq .Query.confirmation "Any"}}selected{{end}}>Any Confirmation</option>
   </select>
   <select name="resolution" hx-get="/" hx-include=".filters [name]" hx-swap="none">
     <option value="">Resolution...</option>
-    <option {{if eq .Query.resolution "Unresolved"}}selected{{end}}>Unresolved</option>
-    <option {{if eq .Query.resolution "Awaiting Response"}}selected{{end}}>Awaiting Response</option>
-    <option {{if eq .Query.resolution "Cannot Reproduce"}}selected{{end}}>Cannot Reproduce</option>
-    <option {{if eq .Query.resolution "Done"}}selected{{end}}>Done</option>
-    <option {{if eq .Query.resolution "Duplicate"}}selected{{end}}>Duplicate</option>
-    <option {{if eq .Query.resolution "Fixed"}}selected{{end}}>Fixed</option>
-    <option {{if eq .Query.resolution "Incomplete"}}selected{{end}}>Incomplete</option>
-    <option {{if eq .Query.resolution "Invalid"}}selected{{end}}>Invalid</option>
-    <option {{if eq .Query.resolution "Won't Fix"}}selected{{end}}>Won't Fix</option>
-    <option {{if eq .Query.resolution "Works As Intended"}}selected{{end}}>Works As Intended</option>
+    <option value="Unresolved" {{if eq .Query.resolution "Unresolved"}}selected{{end}}>Unresolved</option>
+    <option value="Awaiting Response" {{if eq .Query.resolution "Awaiting Response"}}selected{{end}}>Awaiting Response</option>
+    <option value="Cannot Reproduce" {{if eq .Query.resolution "Cannot Reproduce"}}selected{{end}}>Cannot Reproduce</option>
+    <option value="Done" {{if eq .Query.resolution "Done"}}selected{{end}}>Done</option>
+    <option value="Duplicate" {{if eq .Query.resolution "Duplicate"}}selected{{end}}>Duplicate</option>
+    <option value="Fixed" {{if eq .Query.resolution "Fixed"}}selected{{end}}>Fixed</option>
+    <option value="Incomplete" {{if eq .Query.resolution "Incomplete"}}selected{{end}}>Incomplete</option>
+    <option value="Invalid" {{if eq .Query.resolution "Invalid"}}selected{{end}}>Invalid</option>
+    <option value="Won't Fix" {{if eq .Query.resolution "Won't Fix"}}selected{{end}}>Won't Fix</option>
+    <option value="Works As Intended" {{if eq .Query.resolution "Works As Intended"}}selected{{end}}>Works As Intended</option>
     <option value="Any" {{if eq .Query.resolution "Any"}}selected{{end}}>Any Resolution</option>
   </select>
   {{if or (eq .More "status") .Query.status}}
